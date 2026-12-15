@@ -1,42 +1,38 @@
 # Concentrate AI API Exercise
 
-This project tests the Concentrate AI API using two providers: OpenAI and Anthropic. It loops through multiple questions and temperatures, prints responses, and saves results to a CSV file.
+A small script that sends the same prompts to two language models through the Concentrate AI API and records response time and answer length for each, so the models can be compared side by side.
 
-Note: The script now hits the real API endpoint. If your account has insufficient credits, you may see Error 402 responses. The script works fully with real API calls when credits are available.
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+![pandas](https://img.shields.io/badge/pandas-150458?logo=pandas&logoColor=white)
 
-Files
+## What it does
 
-script.py – Main Python script
+`script.py` loops over models, prompts and temperatures. For each call it records the model, prompt, temperature, response time, answer length and the answer text, then saves everything to `results.csv`.
 
-results.csv – CSV file with results
+Configured in the script:
+- Models: `llama-3.2-1b-instruct` and `gpt-oss-120b`
+- Prompts: explain supervised vs unsupervised learning; write a Python function to reverse a string; summarize World War 1 in 5 sentences
+- Temperature: 0.7
 
-.env – Environment file for API key and URL (keep your key secret!)
+## Results (`results.csv`, 6 calls)
 
-How to Run
+| Model | Calls | Avg response time | Avg answer length (characters) | Errors |
+|---|---|---|---|---|
+| llama-3.2-1b-instruct | 3 | 2.89 s | 1,799 | 0 |
+| gpt-oss-120b | 3 | 1.79 s | 230 | 1 |
 
-Create a .env file with your API key and URL:
+This is a tiny sample, so treat it as a demonstration of the method and not a benchmark. The error count includes calls that returned an HTTP error such as 402 (insufficient credits), which also shortens the average answer length for that model.
 
-API_KEY=your_concentrate_api_key
-API_URL=https://api.concentrate.ai/v1/responses
+## Run it
 
-Install dependencies:
-
+```bash
 pip install requests pandas python-dotenv
-
-Run the script:
-
+cp .env.example .env      # then fill in your key
 python script.py
+```
 
-Open results.csv to see the output.
+`.env` needs `API_KEY` and `API_URL`. Never commit your real key.
 
-Features
+## Security note
 
-Loops through multiple questions
-
-Uses OpenAI and Anthropic models
-
-Tests different temperature settings
-
-Saves results to CSV
-
-Simple, easy-to-read Vinny-style code
+Earlier commits tracked a `.env` file and VS Code `.history/` copies. They are no longer tracked by this branch and `.env` is now ignored. They remain in git history, so **rotate the key** instead of relying on the cleanup.
